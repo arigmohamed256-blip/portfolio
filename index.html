@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arig Mohamed — Front-End Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --ink: #1A1612;
+    --brown: #3D2B1F;
+    --gold: #C9A84C;
+    --gold-light: #E8CC80;
+    --rust: #8B4513;
+    --muted: #7A6E65;
+    --border: #DDD5C8;
+    --card-bg: #FEFCF8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--brown);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(61,43,31,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line-deco {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 50vh;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 780px;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 36px;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--brown);
+    max-width: 520px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-desc strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brown);
+    color: var(--cream);
+    padding: 14px 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; right: -3px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    color: var(--brown);
+  }
+
+  .btn-primary:hover::after {
+    bottom: -5px; right: -5px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 60px;
+  }
+
+  section:nth-child(even) {
+    background: var(--warm-white);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--brown);
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  p strong { color: var(--brown); font-weight: 500; }
+
+  /* ABOUT */
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--card-bg);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .skill-category-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--brown);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .skill-tag.highlight {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: var(--cream);
+  }
+
+  .soft-skill-list {
+    columns: 2;
+    gap: 16px;
+  }
+
+  .soft-skill-list li {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 8px;
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+    break-inside: avoid;
+  }
+
+  .soft-skill-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    padding: 40px 32px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .service-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(61,43,31,0.08);
+  }
+
+  .project-img {
+    height: 200px;
+    background: linear-gradient(135deg, var(--brown) 0%, #5C3D2E 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-img::after {
+    content: '</>';
+    font-family: 'DM Mono', monospace;
+    font-size: 48px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: -0.05em;
+  }
+
+  .project-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--gold);
+    color: var(--brown);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .project-body { padding: 32px; }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .project-tech {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .tech-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3px 10px;
+  }
+
+  .project-features {
+    list-style: none;
+  }
+
+  .project-features li {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .project-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  /* EDUCATION & COURSES */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .timeline-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 0;
+  }
+
+  .timeline-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-top: 8px;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .achievement-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .achievement-item:hover { border-color: var(--gold); }
+
+  .achievement-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .achievement-text {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .testimonial-card {
+    padding: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 16px; left: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    padding-top: 20px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    background: var(--brown);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown);
+  }
+
+  .author-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* EXPERIENCE */
+  .exp-card {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    padding: 40px;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .exp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--brown);
+  }
+
+  .exp-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .exp-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 14px;
+  }
+
+  .exp-duties {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .exp-duties li {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .exp-duties li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    #hero { padding: 100px 24px 64px; }
+    .two-col, .skills-grid, .services-grid,
+    .projects-grid, .testimonials-grid,
+    .achievements-list { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .exp-duties { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+    .soft-skill-list { columns: 1; }
+  }
+
+  .project-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .project-gallery a {
+    display: block;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .project-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .project-gallery a:hover img { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Arig Mohamed</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line-deco"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Freelance Work</div>
+    <h1>Arig<br><em>Mohamed</em></h1>
+    <div class="hero-subtitle">Junior Front-End Developer &nbsp;·&nbsp; React.js</div>
+    <p class="hero-desc">
+      I build <strong>clean, responsive, and user-friendly</strong> web interfaces. Currently a Front-End Development Intern at <strong>SpaceTech</strong>, building features for the PureBite nutrition platform with React.js.
+    </p>
+    <a href="Arig_Mohamed_CV.pdf" download class="btn-primary">
+      ↓ &nbsp; Download CV
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About Me</div>
+  <div class="two-col">
+    <div>
+      <h2>Crafting the <em>web,</em><br>one line at a time</h2>
+      <p>My journey into web development began after graduating in <strong>Management Information Systems</strong>, when I made the deliberate choice to turn a passion for technology into real, marketable skills.</p>
+      <p>In <strong>January 2026</strong>, I joined the <strong>Digilians Web Development Program</strong>, marking the beginning of my professional path in front-end development. I also hold a <strong>Full-Stack Software Development Diploma</strong> and the <strong>Meta Front-End Developer Professional Certificate</strong>.</p>
+      <p>Since <strong>July 2026</strong>, I've been a <strong>Front-End Development Intern at SpaceTech</strong>, building responsive React.js features for <strong>PureBite</strong>, a personalized nutrition platform, and collaborating with a team through Git and GitHub. I'm also expanding toward full-stack with <strong>TypeScript, Node.js, and MongoDB</strong>.</p>
+      <p>My goal is simple: help clients bring their ideas to life on the web with clean, professional, and thoughtfully built interfaces.</p>
+    </div>
+    <div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number">6 yrs</span>
+          <span class="stat-label">Business Operations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">2026</span>
+          <span class="stat-label">Program Started</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & COURSES -->
+<section id="education">
+  <div class="section-label">02 — Education, Training & Certifications</div>
+  <h2>Academic &amp; <em>Professional</em><br>Background</h2>
+  <div class="two-col">
+    <div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2019 – 2023</div>
+          <div class="timeline-title">New Cairo Academy</div>
+          <p class="timeline-sub">Bachelor's Degree in Management Information Systems</p>
+          <span class="timeline-badge">Graduation Project: Excellent</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">January 2026</div>
+          <div class="timeline-title">Digilians Web Development Program</div>
+          <p class="timeline-sub">Fully residential, intensive web development training challenge in collaboration with Egypt's Ministry of Communications and Information Technology and the Military Academy.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Diploma</div>
+          <div class="timeline-title">Full-Stack Software Development Diploma</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Course</div>
+          <div class="timeline-title">AMIT Learning</div>
+          <p class="timeline-sub">Front-End Development Course — Strengthened practical skills in HTML, CSS, and responsive design. The course culminated in a real-world training project: a fully responsive <strong>COVID-19 Information Website</strong>.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Certification</div>
+          <div class="timeline-title">Meta Front-End Developer Professional Certificate</div>
+          <p class="timeline-sub">Issued by Meta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03 — Skills</div>
+  <h2>Technical &amp; <em>Professional</em><br>Expertise</h2>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-category-title">Technical Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">HTML5</span>
+        <span class="skill-tag highlight">CSS3</span>
+        <span class="skill-tag highlight">Responsive Web Design</span>
+        <span class="skill-tag highlight">JavaScript (ES6+)</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag highlight">React.js</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">MERN Stack Fundamentals</span>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">Sass</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Supabase</span>
+        <span class="skill-tag">Vite</span>
+        <span class="skill-tag">npm</span>
+        <span class="skill-tag">Reusable Components</span>
+        <span class="skill-tag">State Management</span>
+        <span class="skill-tag">Website Layout Implementation</span>
+        <span class="skill-tag">UI Structure Design</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-category-title">Professional & Soft Skills</div>
+      <ul class="soft-skill-list">
+        <li>Problem Solving</li>
+        <li>Communication</li>
+        <li>Time Management</li>
+        <li>Attention to Detail</li>
+        <li>Teamwork</li>
+        <li>Continuous Learning</li>
+        <li>Leadership</li>
+        <li>Emotional Intelligence</li>
+        <li>Critical Thinking</li>
+        <li>Adaptability</li>
+        <li>Creativity</li>
+        <li>Decision Making</li>
+        <li>Organization</li>
+        <li>Analytical Thinking</li>
+        <li>Work Ethic</li>
+        <li>Client Communication</li>
+        <li>Self-Motivation</li>
+        <li>Responsibility</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04 — Experience</div>
+  <h2>Work <em>Experience</em></h2>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">SpaceTech</div>
+        <div class="exp-role">Front-End Development Intern · Remote, Alexandria, Egypt</div>
+      </div>
+      <div class="exp-year">07/2026 – Present</div>
+    </div>
+    <ul class="exp-duties">
+      <li>Developing responsive front-end features for PureBite, a personalized nutrition platform, using React.js</li>
+      <li>Implemented recipe browsing and filtering, dietitian discovery, dietitian/doctor profiles, and consultation booking flows</li>
+      <li>Built interactive interfaces for filters, availability, consultation details, reviews, dates, and time-slot selection</li>
+      <li>Collaborated with a development team using Git and GitHub for version control</li>
+    </ul>
+  </div>
+  <div class="exp-card" style="margin-top:24px">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Digilians Initiative</div>
+        <div class="exp-role">Intensive Web Development Training Program</div>
+      </div>
+      <div class="exp-year">01/2026</div>
+    </div>
+    <ul class="exp-duties">
+      <li>Completed a fully residential, intensive web development training challenge with Egypt's Ministry of Communications and Information Technology and the Military Academy</li>
+      <li>Gained hands-on training led by specialized instructors</li>
+      <li>Strengthened teamwork, problem-solving, and discipline in a fast-paced environment</li>
+      <li>Built responsive web layouts using semantic HTML and modern CSS techniques</li>
+    </ul>
+  </div>
+  <div class="exp-card" style="margin-top:24px">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Previous Professional Experience</div>
+        <div class="exp-role">Business Operations Assistant</div>
+      </div>
+      <div class="exp-year">2019 – 2025</div>
+    </div>
+    <ul class="exp-duties">
+      <li>Supported day-to-day business operations and accounting activities, strengthening analytical, organizational, and problem-solving skills</li>
+      <li>Maintained accuracy and consistency across operational records and routine administrative processes</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">05 — Services</div>
+  <h2>What I Can <em>Build</em><br>for You</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Front-End Website Development</div>
+      <p class="service-desc">Complete front-end builds from scratch using clean HTML, CSS, and JavaScript — structured, semantic, and optimized.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Responsive Web Design</div>
+      <p class="service-desc">Layouts that look and function flawlessly on every screen size — desktop, tablet, and mobile.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Landing Page Development</div>
+      <p class="service-desc">High-quality, conversion-focused landing pages built with precision and attention to visual detail.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Website Layout Implementation</div>
+      <p class="service-desc">Pixel-accurate implementation of UI designs into clean, well-structured front-end code.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">UI Improvements & Optimization</div>
+      <p class="service-desc">Enhancing existing websites for better structure, visual consistency, and overall user experience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Basic React Interfaces</div>
+      <p class="service-desc">Building front-end interfaces using React.js fundamentals — interactive, component-based, and modern.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">07</div>
+      <div class="service-title">Website Structure Optimization</div>
+      <p class="service-desc">Reviewing and restructuring web code for better readability, maintainability, and performance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">06 — Projects</div>
+  <h2>Selected <em>Work</em></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+        <span class="project-badge">Internship — SpaceTech</span>
+      <div class="project-body">
+        <div class="project-title">PureBite — Personalized Nutrition Platform</div>
+        <p class="project-desc">A team-built nutrition platform featuring personalized meal planning and professional dietitian services <a href="https://healthy-meal-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Open Project</a>.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Git</span>
+          <span class="tech-tag">GitHub</span>
+        </div>
+        <ul class="project-features">
+          <li>Recipe filtering, dietitian discovery, and dietitian/doctor profiles</li>
+          <li>Reviews, credentials, and consultation booking interfaces</li>
+          <li>Reusable component-based UI, responsive on mobile and desktop</li>
+        </ul>
+                <div class="project-gallery">
+          <a href="images/h1.jpeg" target="_blank" rel="noopener"><img src="images/h1.jpeg" alt="Client dashboard with orders summary and order tracking" loading="lazy"></a>
+          <a href="images/h2.jpeg" target="_blank" rel="noopener"><img src="images/h2.jpeg" alt="Factory dashboard with products, ratings and visit calendar" loading="lazy"></a>
+          <a href="images/h3.jpeg" target="_blank" rel="noopener"><img src="images/h3.jpeg" alt="Product page with order cycle progress and size selection" loading="lazy"></a>
+          <a href="images/h5.jpeg" target="_blank" rel="noopener"><img src="images/h5.jpeg" alt="Factory visit page with directions and FAQ" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+        <span class="project-badge">Graduation Project</span>
+        
+      
+      <div class="project-body">
+        <div class="project-title">Factory Fellows Hub</div>
+        <p class="project-desc">A B2B marketplace connecting clients with manufacturing factories.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Vite</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Supabase</span>
+        </div>
+        <ul class="project-features">
+          <li>Factory profiles, product categories, ordering, customization requests, and factory visit booking</li>
+          <li>Responsive interfaces and interactive dashboards</li>
+          <li>API integration and Supabase Authentication</li>
+        </ul>
+        <div class="project-gallery">
+          <a href="images/f3.png" target="_blank" rel="noopener"><img src="images/f3.png" alt="Client dashboard with orders summary and order tracking" loading="lazy"></a>
+          <a href="images/f4.png" target="_blank" rel="noopener"><img src="images/f4.png" alt="Factory dashboard with products, ratings and visit calendar" loading="lazy"></a>
+          <a href="images/f2.png" target="_blank" rel="noopener"><img src="images/f2.png" alt="Product page with order cycle progress and size selection" loading="lazy"></a>
+          <a href="images/f1.png" target="_blank" rel="noopener"><img src="images/f1.png" alt="Factory visit page with directions and FAQ" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+        <span class="project-badge">Personal Project</span>
+     
+      <div class="project-body">
+        <div class="project-title">Authentication System</div>
+        <p class="project-desc">User authentication flows connecting front-end screens with Supabase services.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Supabase</span>
+        </div>
+        <ul class="project-features">
+          <li>User authentication flows</li>
+          <li>Front-end screens integrated with Supabase</li>
+        </ul>
+                <div class="project-gallery">
+          <a href="images/auth1.png" target="_blank" rel="noopener"><img src="images/auth1.png" alt="Client dashboard with orders summary and order tracking" loading="lazy"></a>
+          <a href="images/auth2.png" target="_blank" rel="noopener"><img src="images/auth2.png" alt="Factory dashboard with products, ratings and visit calendar" loading="lazy"></a>
+          <a href="images/auth3.png" target="_blank" rel="noopener"><img src="images/auth3.png" alt="Product page with order cycle progress and size selection" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+        <span class="project-badge">Training — AMIT</span>
+      <div class="project-body">
+        <div class="project-title">COVID-19 Information Website</div>
+        <p class="project-desc">A front-end website presenting COVID-19 information in a clear, organized, and accessible layout designed for all devices.</p>
+        <div class="project-tech">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+        </div>
+        <ul class="project-features">
+          <li>Fully responsive design for mobile and desktop</li>
+          <li>Clear and user-friendly interface</li>
+          <li>Structured and accessible content presentation</li>
+        </ul>
+                <div class="project-gallery">
+          <a href="images/c1.PNG" target="_blank" rel="noopener"><img src="images/c1.PNG" alt="Client dashboard with orders summary and order tracking" loading="lazy"></a>
+          <a href="images/c2.PNG" target="_blank" rel="noopener"><img src="images/c2.PNG" alt="Factory dashboard with products, ratings and visit calendar" loading="lazy"></a>
+          <a href="images/c3.PNG" target="_blank" rel="noopener"><img src="images/c3.PNG" alt="Product page with order cycle progress and size selection" loading="lazy"></a>
+          <a href="images/c4.PNG" target="_blank" rel="noopener"><img src="images/c4.PNG" alt="Factory visit page with directions and FAQ" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #4A3728 0%, #2E1A0E 100%);">
+        <span class="project-badge">Training — Digilians</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">HTML & CSS Training Website</div>
+        <p class="project-desc">A practice project built during the Digilians Web Development Program to strengthen front-end fundamentals and layout skills.</p>
+        <div class="project-tech">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+        </div>
+        <ul class="project-features">
+          <li>Semantic HTML for well-structured page architecture</li>
+          <li>Styled layouts and components using CSS</li>
+          <li>Applied responsive design principles throughout</li>
+        </ul>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">07 — Achievements</div>
+  <h2>Milestones &amp; <em>Progress</em></h2>
+  <div class="achievements-list">
+    <div class="achievement-item">
+      <div class="achievement-icon">🎓</div>
+      <p class="achievement-text">Completed the <strong>Digilians Web Development Program</strong> and delivered 2 front-end training projects.</p>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">📜</div>
+      <p class="achievement-text">Completed a <strong>Front-End Development Course</strong> at AMIT Learning.</p>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">🌐</div>
+      <p class="achievement-text">Built a <strong>COVID-19 information website</strong> with fully responsive design across devices.</p>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">⏱</div>
+      <p class="achievement-text">Logged <strong>50+ hours</strong> of hands-on coding practice in HTML, CSS, and responsive layouts.</p>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">⚡</div>
+      <p class="achievement-text">Started learning <strong>JavaScript, TypeScript, React, Node.js, and MongoDB</strong> as part of the MERN Stack.</p>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-icon">✨</div>
+      <p class="achievement-text">Consistently applying modern front-end principles to create <strong>clean, user-friendly interfaces</strong> for clients.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">08 — Testimonials</div>
+  <h2>What <em>Mentors</em> Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">Arig joined the program with a clear sense of purpose and a genuine commitment to growth. Her attention to detail in building responsive layouts and her consistency in practicing beyond class hours make her one of the most dedicated students I have worked with.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">K</div>
+        <div>
+          <div class="author-name">Khaled Hassan</div>
+          <div class="author-role">Senior Instructor — Digilians</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">From the very start of the course, Arig demonstrated a strong drive to improve her front-end skills. She consistently produced clean, well-structured code and showed an impressive ability to learn new concepts quickly and apply them effectively in her projects.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Mohamed Youssef</div>
+          <div class="author-role">Front-End Instructor — AMIT Learning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div>
+    <div class="footer-name">Arig Mohamed</div>
+    <div class="footer-tagline">Front-End Web Developer · Open to Freelance Projects</div>
+  </div>
+  <div class="footer-copy">
+    © 2026 Arig Mohamed<br>
+    Built with HTML · CSS · Care
+  </div>
+</footer>
+
+</body>
+</html>
